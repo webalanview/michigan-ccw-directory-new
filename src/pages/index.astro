@@ -5,6 +5,8 @@ import DirectoryBrowser from '../components/react/DirectoryBrowser';
 import centers from '../data/centers.json';
 import { slugifyCounty, splitCounties } from '../lib/utils';
 
+import ListingRequestForm from '../components/react/ListingRequestForm';
+
 const individualCounties = [...new Set(centers.flatMap(c => splitCounties(c.address.county)))].sort();
 const totalCounties = individualCounties.length;
 const totalClasses = centers.reduce((sum, c) => sum + c.classes.length, 0);
@@ -179,6 +181,10 @@ const featuredCenters = centers.filter(c => c.featured);
         ))}
       </div>
     </div>
+  </section>
+
+  <section class="bg-muted/30 border-t border-border">
+    <ListingRequestForm client:load />
   </section>
 
 </BaseLayout>
