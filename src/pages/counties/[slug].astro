@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CenterCard from '../../components/react/CenterCard';
+import centers from '../../data/centers.json';
+import { slugifyCounty, splitCounties } from '../../lib/utils';
+
+export function getStaticPaths() {
+  const allIndividualCounties = new Set<string>();
+  centers.forEach(center => {
+    const names = splitCounties(center.address.county);
+    names.forEach(name => allIndividualCounties.add(name));
+  });
+
+  return Array.from(allIndividualCounties).map(countyName => {
+    return {
+      params: { slug: slugifyCounty(countyName) },
+      props: { countyName }
+    };
+  });
+}
+
+const { slug } = Astro.params;
+const { countyName } = Astro.props;
+
+// Filter centers that serve this county
+const countyCenters = centers.filter(center => {
+  const individualCounties = splitCounties(center.address.county);
+  return individualCounties.map(c => slugifyCounty(c)).includes(slug);
+});
+---
+
+<BaseLayout title={`CPL Training Centers in ${countyName}, Michigan`}>
+
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="/images/hero-bg.svg" alt="" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0a0f1c]/50 via-[#0a0f1c]/70 to-[#0a0f1c]"></div>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
+      <a href="/" class="inline-flex items-center gap-2 text-primary-foreground/75 hover:text-primary-foreground text-sm mb-8 transition-colors group">
+        <svg class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+        Back to Directory
+      </a>
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center shrink-0 shadow-md">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight">{countyName}</h1>
+          <p class="text-primary-foreground/80">
+            {countyCenters.length} CPL training {countyCenters.length === 1 ? 'center' : 'centers'} found
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="glow-line"></div>
+  </section>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    {countyCenters.length > 0 ? (
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+        {countyCenters.map(center => (
+          <CenterCard
+            client:load
+            center={center}
+          />
+        ))}
+      </div>
+    ) : (
+      <div class="text-center py-20 glass">
+        <div class="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 9.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-foreground mb-2">No Training Centers Found</h3>
+        <p class="text-muted-foreground max-w-sm mx-auto">
+          We don't have any training centers listed for {countyName} at the moment. Please check back later or browse neighboring counties.
+        </p>
+        <a href="/" class="inline-flex items-center gap-2 text-primary font-semibold mt-6 hover:underline">
+          Browse all centers &rarr;
+        </a>
+      </div>
+    )}
+  </div>
+</BaseLayout>

@@ -1,0 +1,369 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import centers from '../data/centers.json';
+---
+
+<BaseLayout title="Manage Training Centers - FL CPL Directory">
+  <div id="admin-app" data-centers={JSON.stringify(centers)} class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <span class="text-xs font-semibold text-primary uppercase tracking-widest mb-2 block">Admin</span>
+        <h1 class="text-3xl font-black text-foreground tracking-tight">Manage Training Centers</h1>
+        <p class="text-muted-foreground mt-1">Add, edit, or remove training center listings</p>
+      </div>
+      <button id="add-center-btn" class="btn-primary">
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+        </svg>
+        Add Center
+      </button>
+    </div>
+
+    <div id="centers-list" class="space-y-3">
+    </div>
+
+    <div id="edit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" id="modal-backdrop"></div>
+      <div class="relative bg-card border border-border rounded-2xl shadow-lg w-full max-w-3xl max-h-[90vh] overflow-y-auto">
+        <div class="sticky top-0 bg-card border-b border-border px-6 py-4 flex items-center justify-between rounded-t-2xl z-10">
+          <h2 id="modal-title" class="text-lg font-bold text-foreground">Add Training Center</h2>
+          <button id="close-modal" class="p-2 hover:bg-muted rounded-lg transition-colors text-muted-foreground hover:text-foreground">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <form id="center-form" class="p-6 space-y-6">
+          <input type="hidden" id="form-id" />
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="md:col-span-2">
+              <label class="block text-xs font-semibold text-muted-foreground mb-1.5 uppercase tracking-wider">Center Name *</label>
+              <input type="text" id="form-name" required class="w-full px-3.5 py-2.5 bg-background border border-input rounded-xl text-sm text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-ring focus:border-ring transition-all" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-semibold text-muted-foreground mb-1.5 uppercase tracking-wider">Description *</label>
+              <textarea id="form-description" rows="3" required class="w-full px-3.5 py-2.5 bg-background border border-input rounded-xl text-sm text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-ring focus:border-ring transition-all"></textarea>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">Address</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="md:col-span-2">
+                <label class="block text-sm text-muted-foreground mb-1">Street *</label>
+                <input type="text" id="form-street" required class="w-full px-3.5 py-2.5 bg-background border border-input rounded-xl text-sm text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-ring focus:border-ring transition-all" />
+              </div>
+              <div>
+                <label class="block text-sm text-muted-foreground mb-1">City *</label>
+                <input type="text" id="form-city" required class="w-full px-3.5 py-2.5 bg-background border border-input rounded-xl text-sm text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-ring focus:border-ring transition-all" />
+              </div>
+              <div>
+                <label class="block text-sm text-muted-foreground mb-1">County *</label>
+                <input type="text" id="form-county" required class="w-full px-3.5 py-2.5 bg-background border border-input rounded-xl text-sm text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-ring focus:border-ring transition-all" />
+              </div>
+              <div>
+                <label class="block text-sm text-muted-foreground mb-1">ZIP Code *</label>
+                <input type="text" id="form-zip" required class="w-full px-3.5 py-2.5 bg-background border border-input rounded-xl text-sm text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-ring focus:border-ring transition-all" />
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm text-muted-foreground mb-1">Latitude</label>
+                  <input type="number" step="any" id="form-lat" class="w-full px-3.5 py-2.5 bg-background border border-input rounded-xl text-sm text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-ring focus:border-ring transition-all" />
+                </div>
+                <div>
+                  <label class="block text-sm text-muted-foreground mb-1">Longitude</label>
+                  <input type="number" step="any" id="form-lng" class="w-full px-3.5 py-2.5 bg-background border border-input rounded-xl text-sm text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-ring focus:border-ring transition-all" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">Contact</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-sm text-muted-foreground mb-1">Phone</label>
+                <input type="tel" id="form-phone" class="w-full px-3.5 py-2.5 bg-background border border-input rounded-xl text-sm text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-ring focus:border-ring transition-all" />
+              </div>
+              <div>
+                <label class="block text-sm text-muted-foreground mb-1">Email</label>
+                <input type="email" id="form-email" class="w-full px-3.5 py-2.5 bg-background border border-input rounded-xl text-sm text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-ring focus:border-ring transition-all" />
+              </div>
+              <div>
+                <label class="block text-sm text-muted-foreground mb-1">Website</label>
+                <input type="url" id="form-website" class="w-full px-3.5 py-2.5 bg-background border border-input rounded-xl text-sm text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-ring focus:border-ring transition-all" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Classes</h3>
+              <button type="button" id="add-class-btn" class="text-sm text-primary hover:text-primary/80 font-semibold transition-colors">
+                + Add Class
+              </button>
+            </div>
+            <div id="classes-container" class="space-y-3">
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" id="form-featured" class="w-4 h-4 rounded border-input accent-primary text-primary focus:ring-2 focus:ring-ring focus:ring-offset-2" />
+              <span class="text-sm text-foreground">Featured center</span>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-end gap-3 pt-5 border-t border-border">
+            <button type="button" id="cancel-btn" class="btn-ghost">Cancel</button>
+            <button type="submit" class="btn-primary">Save Center</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="delete-confirm" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" id="delete-backdrop"></div>
+      <div class="relative bg-card border border-border rounded-2xl shadow-lg w-full max-w-md p-6">
+        <h3 class="text-lg font-bold text-foreground mb-2">Delete Center?</h3>
+        <p class="text-muted-foreground text-sm mb-6">This will remove the training center from the directory. This action can be undone by re-adding the data.</p>
+        <div class="flex justify-end gap-3">
+          <button id="cancel-delete" class="btn-ghost">Cancel</button>
+          <button id="confirm-delete" class="px-4 py-2 bg-destructive text-destructive-foreground hover:opacity-90 font-semibold rounded-xl transition-opacity text-sm">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 glass px-5 py-3 shadow-2xl flex items-center gap-2">
+      <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-message" class="text-sm text-foreground">Changes saved</span>
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function() {
+    var app = document.getElementById('admin-app');
+    var initialCenters = JSON.parse(app.dataset.centers || '[]');
+    var STORAGE_KEY = 'fl-CPL-centers';
+    var data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || initialCenters.slice();
+    var deleteTarget = null;
+
+    var inputClass = 'w-full px-3.5 py-2.5 bg-background border border-input rounded-xl text-sm text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-ring focus:border-ring transition-all';
+
+    function slugify(text) {
+      return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    }
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      showToast('Changes saved to browser storage');
+    }
+
+    function showToast(message) {
+      var toast = document.getElementById('toast');
+      var toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(function() { toast.classList.add('hidden'); }, 3000);
+    }
+
+    function escapeHtml(text) {
+      var div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderList() {
+      var list = document.getElementById('centers-list');
+      if (data.length === 0) {
+        list.innerHTML = '<div class="text-center py-16"><div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-muted border border-border flex items-center justify-center"><svg class="w-7 h-7 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg></div><p class="text-muted-foreground text-lg">No training centers yet.</p><p class="text-muted-foreground text-sm mt-1">Click "Add Center" to get started.</p></div>';
+        return;
+      }
+      list.innerHTML = data.map(function(center) {
+        var minPrice = center.classes && center.classes.length > 0
+          ? Math.min.apply(null, center.classes.map(function(c) { return c.price; }))
+          : 'N/A';
+        return '<div class="glass p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:border-primary/25 transition-all">' +
+          '<div class="flex-1 min-w-0">' +
+            '<h3 class="font-bold text-foreground">' + escapeHtml(center.name) + '</h3>' +
+            '<p class="text-sm text-muted-foreground">' + escapeHtml(center.address.city) + ', ' + escapeHtml(center.address.county) + ' County</p>' +
+            '<div class="flex flex-wrap gap-2 mt-2">' +
+              '<span class="text-xs text-muted-foreground bg-muted px-2.5 py-1 rounded-full border border-border">' + center.classes.length + ' class' + (center.classes.length !== 1 ? 'es' : '') + '</span>' +
+              '<span class="text-xs text-primary bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20">From $' + minPrice + '</span>' +
+              (center.featured ? '<span class="text-xs text-chart-4 bg-chart-4/10 px-2.5 py-1 rounded-full border border-chart-4/25">Featured</span>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="flex items-center gap-2 shrink-0">' +
+            '<button class="edit-btn px-3.5 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-all" data-id="' + center.id + '">Edit</button>' +
+            '<button class="delete-btn px-3.5 py-2 text-sm font-medium text-destructive hover:opacity-90 hover:bg-destructive/10 rounded-lg transition-all" data-id="' + center.id + '">Delete</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      list.querySelectorAll('.edit-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() { editCenter(btn.dataset.id); });
+      });
+      list.querySelectorAll('.delete-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          deleteTarget = btn.dataset.id;
+          document.getElementById('delete-confirm').classList.remove('hidden');
+        });
+      });
+    }
+
+    function createClassRow(cls) {
+      cls = cls || { name: '', description: '', price: 0, duration: '', schedule: '', type: 'CPL' };
+      var id = 'cls-' + Math.random().toString(36).substr(2, 9);
+      return '<div class="class-row bg-muted/50 border border-border rounded-xl p-4" data-id="' + id + '">' +
+        '<div class="flex items-center justify-between mb-3">' +
+          '<span class="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Class</span>' +
+          '<button type="button" class="remove-class text-xs text-destructive hover:opacity-80 font-medium">Remove</button>' +
+        '</div>' +
+        '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+          '<input type="text" placeholder="Class name" value="' + escapeHtml(cls.name) + '" class="cls-name ' + inputClass + '" />' +
+          '<select class="cls-type ' + inputClass + ' appearance-none cursor-pointer">' +
+            '<option value="CPL"' + (cls.type === 'CPL' ? ' selected' : '') + '>CPL</option>' +
+            '<option value="Advanced"' + (cls.type === 'Advanced' ? ' selected' : '') + '>Advanced</option>' +
+            '<option value="Private"' + (cls.type === 'Private' ? ' selected' : '') + '>Private</option>' +
+            '<option value="Refresher"' + (cls.type === 'Refresher' ? ' selected' : '') + '>Refresher</option>' +
+          '</select>' +
+          '<textarea placeholder="Description" rows="2" class="cls-desc md:col-span-2 ' + inputClass + '">' + escapeHtml(cls.description) + '</textarea>' +
+          '<input type="number" placeholder="Price ($)" value="' + cls.price + '" class="cls-price ' + inputClass + '" />' +
+          '<input type="text" placeholder="Duration" value="' + escapeHtml(cls.duration) + '" class="cls-duration ' + inputClass + '" />' +
+          '<input type="text" placeholder="Schedule" value="' + escapeHtml(cls.schedule) + '" class="cls-schedule md:col-span-2 ' + inputClass + '" />' +
+        '</div>' +
+      '</div>';
+    }
+
+    function getClassesFromForm() {
+      var rows = document.querySelectorAll('.class-row');
+      return Array.from(rows).map(function(row) {
+        return {
+          name: row.querySelector('.cls-name').value,
+          description: row.querySelector('.cls-desc').value,
+          price: parseFloat(row.querySelector('.cls-price').value) || 0,
+          duration: row.querySelector('.cls-duration').value,
+          schedule: row.querySelector('.cls-schedule').value,
+          type: row.querySelector('.cls-type').value,
+        };
+      }).filter(function(c) { return c.name.trim(); });
+    }
+
+    function openModal(title, center) {
+      title = title || 'Add Training Center';
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('form-id').value = center ? center.id : '';
+      document.getElementById('form-name').value = center ? center.name : '';
+      document.getElementById('form-description').value = center ? center.description : '';
+      document.getElementById('form-street').value = center ? center.address.street : '';
+      document.getElementById('form-city').value = center ? center.address.city : '';
+      document.getElementById('form-county').value = center ? center.address.county : '';
+      document.getElementById('form-zip').value = center ? center.address.zip : '';
+      document.getElementById('form-lat').value = center ? center.address.lat || '' : '';
+      document.getElementById('form-lng').value = center ? center.address.lng || '' : '';
+      document.getElementById('form-phone').value = center ? center.phone || '' : '';
+      document.getElementById('form-email').value = center ? center.email || '' : '';
+      document.getElementById('form-website').value = center ? center.website || '' : '';
+      document.getElementById('form-featured').checked = center ? center.featured || false : false;
+
+      var container = document.getElementById('classes-container');
+      if (center && center.classes && center.classes.length > 0) {
+        container.innerHTML = center.classes.map(function(cls) { return createClassRow(cls); }).join('');
+      } else {
+        container.innerHTML = createClassRow();
+      }
+
+      container.querySelectorAll('.remove-class').forEach(function(btn) {
+        btn.addEventListener('click', function() { btn.closest('.class-row').remove(); });
+      });
+
+      document.getElementById('edit-modal').classList.remove('hidden');
+    }
+
+    function editCenter(id) {
+      var center = data.find(function(c) { return c.id === id; });
+      if (center) openModal('Edit Training Center', center);
+    }
+
+    document.getElementById('add-center-btn').addEventListener('click', function() { openModal(); });
+    document.getElementById('close-modal').addEventListener('click', function() {
+      document.getElementById('edit-modal').classList.add('hidden');
+    });
+    document.getElementById('cancel-btn').addEventListener('click', function() {
+      document.getElementById('edit-modal').classList.add('hidden');
+    });
+    document.getElementById('modal-backdrop').addEventListener('click', function() {
+      document.getElementById('edit-modal').classList.add('hidden');
+    });
+
+    document.getElementById('add-class-btn').addEventListener('click', function() {
+      var container = document.getElementById('classes-container');
+      container.insertAdjacentHTML('beforeend', createClassRow());
+      var newRemove = container.lastElementChild.querySelector('.remove-class');
+      newRemove.addEventListener('click', function() { newRemove.closest('.class-row').remove(); });
+    });
+
+    document.getElementById('center-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var id = document.getElementById('form-id').value;
+      var name = document.getElementById('form-name').value;
+
+      var centerData = {
+        id: id || Date.now().toString(),
+        slug: slugify(name),
+        name: name,
+        description: document.getElementById('form-description').value,
+        address: {
+          street: document.getElementById('form-street').value,
+          city: document.getElementById('form-city').value,
+          county: document.getElementById('form-county').value,
+          state: 'FL',
+          zip: document.getElementById('form-zip').value,
+          lat: parseFloat(document.getElementById('form-lat').value) || 0,
+          lng: parseFloat(document.getElementById('form-lng').value) || 0,
+        },
+        phone: document.getElementById('form-phone').value,
+        email: document.getElementById('form-email').value,
+        website: document.getElementById('form-website').value,
+        image: '',
+        classes: getClassesFromForm(),
+        featured: document.getElementById('form-featured').checked,
+      };
+
+      if (id) {
+        var idx = data.findIndex(function(c) { return c.id === id; });
+        if (idx >= 0) data[idx] = centerData;
+      } else {
+        data.push(centerData);
+      }
+
+      save();
+      renderList();
+      document.getElementById('edit-modal').classList.add('hidden');
+    });
+
+    document.getElementById('cancel-delete').addEventListener('click', function() {
+      document.getElementById('delete-confirm').classList.add('hidden');
+      deleteTarget = null;
+    });
+    document.getElementById('delete-backdrop').addEventListener('click', function() {
+      document.getElementById('delete-confirm').classList.add('hidden');
+      deleteTarget = null;
+    });
+    document.getElementById('confirm-delete').addEventListener('click', function() {
+      if (deleteTarget) {
+        data = data.filter(function(c) { return c.id !== deleteTarget; });
+        save();
+        renderList();
+      }
+      document.getElementById('delete-confirm').classList.add('hidden');
+      deleteTarget = null;
+    });
+
+    renderList();
+  })();
+</script>

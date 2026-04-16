@@ -1,0 +1,482 @@
+[
+  {
+    "id": "1",
+    "slug": "hembock",
+    "name": "Hembock",
+    "description": "Expert-led firearms training focusing on civilian defense and safety in Cass and Van Buren counties.",
+    "address": {
+      "street": "123 Training Way",
+      "city": "Cassopolis",
+      "county": "Cass / Van Buren",
+      "state": "MI",
+      "zip": "49031",
+      "lat": 42.0223,
+      "lng": -86.0963
+    },
+    "phone": "(269) 555-0101",
+    "email": "info@hembock.com",
+    "website": "https://hembock.com",
+    "image": "/images/centers/hembock.jpg",
+    "classes": [
+      {
+        "name": "Michigan CPL Course",
+        "description": "Comprehensive course covering safety, legal aspects, and marksmanship.",
+        "price": 95,
+        "duration": "8 hours",
+        "schedule": "Weekends",
+        "type": "CPL"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "2",
+    "slug": "wayne-county-firearms-training",
+    "name": "Wayne County Firearms Training",
+    "description": "Professional CPL training and advanced tactical instruction serving the Wayne County community.",
+    "address": {
+      "street": "456 Safety Dr",
+      "city": "Westland",
+      "county": "Wayne",
+      "state": "MI",
+      "zip": "48185",
+      "lat": 42.3683,
+      "lng": -83.3644
+    },
+    "phone": "(313) 555-0202",
+    "email": "contact@waynecountyfirearmstraining.com",
+    "website": "https://waynecountyfirearmstraining.com",
+    "image": "/images/centers/wayne-county-firearms-training.jpg",
+    "classes": [
+      {
+        "name": "CPL Certification",
+        "description": "Official Michigan state mandated CPL course.",
+        "price": 100,
+        "duration": "8 hours",
+        "schedule": "Saturdays",
+        "type": "CPL"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "3",
+    "slug": "oakland-community-college-cpl-program",
+    "name": "Oakland Community College (CPL Program)",
+    "description": "Comprehensive state-certified CPL program offered by Oakland Community College's experienced staff.",
+    "address": {
+      "street": "2900 Featherstone Rd",
+      "city": "Auburn Hills",
+      "county": "Oakland",
+      "state": "MI",
+      "zip": "48326",
+      "lat": 42.6687,
+      "lng": -83.2208
+    },
+    "phone": "(248) 555-0303",
+    "email": "cplinfo@oaklandcc.edu",
+    "website": "https://oaklandcc.edu",
+    "image": "/images/centers/oakland-community-college-cpl-program.jpg",
+    "classes": [
+      {
+        "name": "Community Education CPL",
+        "description": "Safe and professional environment for learning.",
+        "price": 85,
+        "duration": "8 hours",
+        "schedule": "Various",
+        "type": "CPL"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "4",
+    "slug": "prime-defense-firearms-training",
+    "name": "Prime Defense Firearms Training",
+    "description": "High-quality concealed carry education and personal defense classes in Macomb County.",
+    "address": {
+      "street": "789 Macomb Blvd",
+      "city": "Romeo",
+      "county": "Macomb",
+      "state": "MI",
+      "zip": "48065",
+      "lat": 42.7011,
+      "lng": -82.9167
+    },
+    "phone": "(586) 555-0404",
+    "email": "training@primedefensetraining.com",
+    "website": "https://primedefensetraining.com",
+    "image": "/images/centers/prime-defense-firearms-training.jpg",
+    "classes": [
+      {
+        "name": "Level 1 Handgun & CPL",
+        "description": "Foundational training for new shooters.",
+        "price": 110,
+        "duration": "8 hours",
+        "schedule": "Sundays",
+        "type": "CPL"
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "5",
+    "slug": "kingsmen-private-security-consulting",
+    "name": "Kingsmen Private Security Consulting",
+    "description": "Lansing Area's premier security and CPL training consulting firm based in Ingham County.",
+    "address": {
+      "street": "101 Capitol Ave",
+      "city": "Lansing",
+      "county": "Ingham",
+      "state": "MI",
+      "zip": "48933",
+      "lat": 42.6625,
+      "lng": -84.5828
+    },
+    "phone": "(517) 555-0505",
+    "email": "info@kingsmenpsc.com",
+    "website": "https://kingsmenpsc.com",
+    "image": "/images/centers/kingsmen-private-security-consulting.jpg",
+    "classes": [
+      {
+        "name": "Executive Protection CPL",
+        "description": "Advanced training for serious students.",
+        "price": 125,
+        "duration": "10 hours",
+        "schedule": "Weekdays",
+        "type": "CPL"
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "6",
+    "slug": "ann-arbor-arms",
+    "name": "Ann Arbor Arms",
+    "description": "Premier shooting facility and CPL training center in Washtenaw County, focusing on technique and safety.",
+    "address": {
+      "street": "4500 Jackson Rd",
+      "city": "Ann Arbor",
+      "county": "Washtenaw",
+      "state": "MI",
+      "zip": "48103",
+      "lat": 42.2766,
+      "lng": -83.8242
+    },
+    "phone": "(734) 555-0606",
+    "email": "sales@annarborarms.com",
+    "website": "https://annarborarms.com",
+    "image": "/images/centers/ann-arbor-arms.jpg",
+    "classes": [
+      {
+        "name": "Standard CPL Class",
+        "description": "Modern curriculum for today's CPL holder.",
+        "price": 99,
+        "duration": "8 hours",
+        "schedule": "Multiple weekly sessions",
+        "type": "CPL"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "7",
+    "slug": "gun-girl-training",
+    "name": "Gun Girl Training",
+    "description": "Specialized firearms training for women and beginners in Kent County, providing a comfortable learning environment.",
+    "address": {
+      "street": "222 West River",
+      "city": "Grand Rapids",
+      "county": "Kent",
+      "state": "MI",
+      "zip": "49503",
+      "lat": 42.9961,
+      "lng": -85.4678
+    },
+    "phone": "(616) 555-0707",
+    "email": "hello@gungirltraining.com",
+    "website": "https://gungirltraining.com",
+    "image": "/images/centers/gun-girl-training.jpg",
+    "classes": [
+      {
+        "name": "Women-Only CPL",
+        "description": "Empowering women through safe firearms training.",
+        "price": 90,
+        "duration": "8 hours",
+        "schedule": "Monthly",
+        "type": "CPL"
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "8",
+    "slug": "brick-street-safety-academy",
+    "name": "Brick Street Safety Academy",
+    "description": "Dedicated to providing Genesee County residents with professional concealed carry and safety training.",
+    "address": {
+      "street": "500 Brick St",
+      "city": "Flint",
+      "county": "Genesee",
+      "state": "MI",
+      "zip": "48502",
+      "lat": 42.9866,
+      "lng": -83.7744
+    },
+    "phone": "(810) 555-0808",
+    "email": "info@brickstreetsafetyacademy.com",
+    "website": "https://brickstreetsafetyacademy.com",
+    "image": "/images/centers/brick-street-safety-academy.jpg",
+    "classes": [
+      {
+        "name": "Urban Defense CPL",
+        "description": "State-required training with a focus on urban settings.",
+        "price": 80,
+        "duration": "8 hours",
+        "schedule": "Weekend mornings",
+        "type": "CPL"
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "9",
+    "slug": "copper-creek-shooting-academy",
+    "name": "Copper Creek Shooting Academy",
+    "description": "Elite firearms instruction and range services in Ottawa County for all skill levels.",
+    "address": {
+      "street": "600 Creek Rd",
+      "city": "Grand Haven",
+      "county": "Ottawa",
+      "state": "MI",
+      "zip": "49417",
+      "lat": 43.0805,
+      "lng": -86.1364
+    },
+    "phone": "(616) 555-0909",
+    "email": "train@coppercreekshootingacademy.com",
+    "website": "https://coppercreekshootingacademy.com",
+    "image": "/images/centers/copper-creek-shooting-academy.jpg",
+    "classes": [
+      {
+        "name": "Shoreline CPL Academy",
+        "description": "Top-tier coaching and comprehensive CPL training.",
+        "price": 105,
+        "duration": "8 hours",
+        "schedule": "Saturdays",
+        "type": "CPL"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "10",
+    "slug": "peacemakers-gun-range",
+    "name": "Peacemakers Gun Range",
+    "description": "Livingston County's leading gun range and training facility offering comprehensive CPL courses.",
+    "address": {
+      "street": "100 Peace Way",
+      "city": "Howell",
+      "county": "Livingston",
+      "state": "MI",
+      "zip": "48843",
+      "lat": 42.6105,
+      "lng": -83.9575
+    },
+    "phone": "(517) 555-1010",
+    "email": "info@peacemakersgunrange.com",
+    "website": "https://peacemakersgunrange.com",
+    "image": "/images/centers/peacemakers-gun-range.jpg",
+    "classes": [
+      {
+        "name": "Complete CPL Package",
+        "description": "Includes range time and classroom instruction.",
+        "price": 115,
+        "duration": "9 hours",
+        "schedule": "Bi-weekly",
+        "type": "CPL"
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "11",
+    "slug": "close-quarters-tactical",
+    "name": "Close Quarters Tactical",
+    "description": "State-of-the-art training center in Macomb County specializing in tactical firearms and defensive skills.",
+    "address": {
+      "street": "50485 Utica Dr",
+      "city": "Shelby Township",
+      "county": "Macomb",
+      "state": "MI",
+      "zip": "48317",
+      "lat": 42.6694,
+      "lng": -83.0238
+    },
+    "phone": "(586) 555-1111",
+    "email": "info@cqtusa.com",
+    "website": "https://cqtusa.com",
+    "image": "/images/centers/close-quarters-tactical.jpg",
+    "classes": [
+      {
+        "name": "Tactical CPL Course",
+        "description": "Going beyond the basics for better preparedness.",
+        "price": 120,
+        "duration": "8 hours",
+        "schedule": "Fridays",
+        "type": "CPL"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "12",
+    "slug": "king-cpl-instruction",
+    "name": "King CPL Instruction, LLC",
+    "description": "Professional CPL training located in Mason County.",
+    "address": {
+      "street": "123 Training Rd",
+      "city": "Scottville",
+      "county": "Mason",
+      "state": "MI",
+      "zip": "49454",
+      "lat": 43.9541,
+      "lng": -86.2798
+    },
+    "phone": "Contact via website",
+    "email": "info@kingcplinstruction.com",
+    "website": "https://www.kingcplinstruction.com",
+    "image": "/images/centers/king-cpl-instruction.jpg",
+    "classes": [
+      {
+        "name": "Michigan CPL Course",
+        "description": "State mandated CPL training.",
+        "price": 100,
+        "duration": "8 hours",
+        "schedule": "Contact for schedule",
+        "type": "CPL"
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "13",
+    "slug": "906-tactical",
+    "name": "906 Tactical",
+    "description": "Professional CPL training located in Houghton County.",
+    "address": {
+      "street": "456 Tactical Way",
+      "city": "Houghton",
+      "county": "Houghton",
+      "state": "MI",
+      "zip": "49931",
+      "lat": 47.1217,
+      "lng": -88.57
+    },
+    "phone": "Contact via website",
+    "email": "info@906tactical.com",
+    "website": "https://www.906tactical.com",
+    "image": "/images/centers/906-tactical.jpg",
+    "classes": [
+      {
+        "name": "Michigan CPL Course",
+        "description": "State mandated CPL training.",
+        "price": 100,
+        "duration": "8 hours",
+        "schedule": "Contact for schedule",
+        "type": "CPL"
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "14",
+    "slug": "crossbar-firearms-training",
+    "name": "Crossbar Firearms Training",
+    "description": "Professional CPL training located in Otsego County.",
+    "address": {
+      "street": "789 Firearms Ln",
+      "city": "Gaylord",
+      "county": "Otsego",
+      "state": "MI",
+      "zip": "49735",
+      "lat": 45.0275,
+      "lng": -84.6748
+    },
+    "phone": "Contact via website",
+    "email": "info@crossbartraining.com",
+    "website": "#",
+    "image": "/images/centers/crossbar-firearms-training.jpg",
+    "classes": [
+      {
+        "name": "Michigan CPL Course",
+        "description": "State mandated CPL training.",
+        "price": 100,
+        "duration": "8 hours",
+        "schedule": "Contact for schedule",
+        "type": "CPL"
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "15",
+    "slug": "matthews-training-group",
+    "name": "Matthews Training Group",
+    "description": "Professional CPL training located in Ottawa County.",
+    "address": {
+      "street": "101 Safety Dr",
+      "city": "Nunica",
+      "county": "Ottawa",
+      "state": "MI",
+      "zip": "49448",
+      "lat": 43.1613,
+      "lng": -86.1362
+    },
+    "phone": "Contact via website",
+    "email": "info@matthewstraining.com",
+    "website": "#",
+    "image": "/images/centers/matthews-training-group.jpg",
+    "classes": [
+      {
+        "name": "Michigan CPL Course",
+        "description": "State mandated CPL training.",
+        "price": 100,
+        "duration": "8 hours",
+        "schedule": "Contact for schedule",
+        "type": "CPL"
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "16",
+    "slug": "got-cpl",
+    "name": "Got CPL? Defensive Firearms Training",
+    "description": "Professional CPL training located in Lapeer County.",
+    "address": {
+      "street": "202 Defense Blvd",
+      "city": "Attica",
+      "county": "Lapeer",
+      "state": "MI",
+      "zip": "48412",
+      "lat": 43.1393,
+      "lng": -83.1495
+    },
+    "phone": "Contact via website",
+    "email": "info@gotcpl.com",
+    "website": "https://www.gotcpl.com",
+    "image": "/images/centers/got-cpl.jpg",
+    "classes": [
+      {
+        "name": "Michigan CPL Course",
+        "description": "State mandated CPL training.",
+        "price": 100,
+        "duration": "8 hours",
+        "schedule": "Contact for schedule",
+        "type": "CPL"
+      }
+    ],
+    "featured": false
+  }
+]

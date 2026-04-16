@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f1f5f9"/>
+      <stop offset="100%" style="stop-color:#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#dc2626"/>
+      <stop offset="100%" style="stop-color:#ef4444"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="400" cy="220" r="80" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+  <circle cx="400" cy="220" r="50" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+  <path d="M385 200 L385 240 L415 240 L415 200 Z M390 200 L390 195 Q390 185 400 185 Q410 185 410 195 L410 200" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="400" cy="230" r="4" fill="#94a3b8"/>
+  <text x="400" y="340" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18" font-weight="500">Training Center</text>
+  <line x1="350" y1="360" x2="450" y2="360" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="400" y="385" text-anchor="middle" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="13">MI CCW Directory</text>
+</svg>

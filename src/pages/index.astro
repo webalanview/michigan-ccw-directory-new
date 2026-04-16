@@ -1,0 +1,218 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CenterMap from '../components/react/CenterMap';
+import DirectoryBrowser from '../components/react/DirectoryBrowser';
+import centers from '../data/centers.json';
+import { slugifyCounty, splitCounties } from '../lib/utils';
+
+const individualCounties = [...new Set(centers.flatMap(c => splitCounties(c.address.county)))].sort();
+const totalCounties = individualCounties.length;
+const totalClasses = centers.reduce((sum, c) => sum + c.classes.length, 0);
+
+const countyCounts = individualCounties.reduce((acc, county) => {
+  acc[county] = centers.filter(c => splitCounties(c.address.county).includes(county)).length;
+  return acc;
+}, {} as Record<string, number>);
+
+const counties = individualCounties;
+const featuredCenters = centers.filter(c => c.featured);
+---
+
+<BaseLayout title="MI CPL Directory - Concealed Carry Training in Michigan">
+
+  <section class="bg-card border-b border-border overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="lg:grid lg:grid-cols-2 lg:gap-12 xl:gap-16 lg:items-center">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/5 border border-primary/10 mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse-subtle"></span>
+            <span class="text-xs font-medium text-primary">Michigan’s #1 CPL Training Directory</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-foreground mb-4 leading-tight tracking-tight">
+            Find Michigan
+            <span class="text-primary"> CPL Training Centers Near You</span>
+          </h1>
+          <p class="text-lg text-muted-foreground mb-8 max-w-xl">
+            Explore licensed Michigan CPL training centers and concealed carry classes. Compare prices, schedules, and find the right course near you.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#browse" class="inline-flex items-center justify-center h-11 px-8 bg-primary text-primary-foreground font-semibold rounded-lg hover:bg-primary/90 transition-colors shadow-sm text-base">
+              Browse All Centers
+              <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+            </a>
+            <a href="#map-section" class="inline-flex items-center justify-center h-11 px-8 bg-secondary text-secondary-foreground font-semibold rounded-lg hover:bg-secondary/90 transition-colors text-base">
+              <svg class="w-4 h-4 mr-2 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+              View Map
+            </a>
+          </div>
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 mt-10 max-w-md">
+            <div class="bg-muted/80 rounded-xl p-3 sm:p-4 text-center border border-border">
+              <div class="text-xl sm:text-2xl font-extrabold text-foreground">{centers.length}</div>
+              <div class="text-[11px] sm:text-xs text-muted-foreground mt-0.5">Centers</div>
+            </div>
+            <div class="bg-muted/80 rounded-xl p-3 sm:p-4 text-center border border-border">
+              <div class="text-xl sm:text-2xl font-extrabold text-foreground">{totalCounties}</div>
+              <div class="text-[11px] sm:text-xs text-muted-foreground mt-0.5">Counties</div>
+            </div>
+            <div class="bg-muted/80 rounded-xl p-3 sm:p-4 text-center border border-border">
+              <div class="text-xl sm:text-2xl font-extrabold text-foreground">{totalClasses}</div>
+              <div class="text-[11px] sm:text-xs text-muted-foreground mt-0.5">Classes</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 lg:mt-0">
+          <figure class="relative mx-auto max-w-xl lg:max-w-none">
+            <div
+              class="absolute -inset-1 rounded-2xl bg-gradient-to-br from-primary/20 via-transparent to-chart-2/15 blur-sm opacity-90"
+              aria-hidden="true"
+            ></div>
+            <div class="relative aspect-[4/3] rounded-2xl overflow-hidden border border-border shadow-lg ring-1 ring-black/5">
+              <img
+                src="/images/hero-home.jpg"
+                alt="Custom finished handgun with stars and stripes pattern in a carrying case"
+                width="1400"
+                height="1050"
+                class="h-full w-full object-cover object-center"
+                fetchpriority="high"
+                decoding="async"
+              />
+              <div
+                class="pointer-events-none absolute inset-0 bg-gradient-to-t from-foreground/20 via-transparent to-transparent"
+                aria-hidden="true"
+              ></div>
+            </div>
+            <figcaption class="mt-2 text-center text-[11px] text-muted-foreground lg:text-left">
+              <a
+                href="https://unsplash.com"
+                class="underline-offset-2 hover:text-foreground hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Stock photo — Unsplash
+              </a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-muted/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="flex items-end justify-between mb-8">
+        <div>
+          <span class="text-xs font-semibold text-primary uppercase tracking-widest mb-1 block">Featured</span>
+          <h2 class="text-2xl font-bold text-foreground">Top Training Centers</h2>
+        </div>
+        <a href="#browse" class="hidden sm:inline-flex text-sm font-medium text-primary hover:text-primary/80 transition-colors items-center gap-1">
+          View all
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+        </a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5" id="featured-grid">
+        {featuredCenters.map(center => {
+          const minPrice = Math.min(...center.classes.map(c => c.price));
+          return (
+            <div class="bg-card rounded-xl border border-border shadow-sm overflow-hidden group hover:shadow-md transition-all duration-300 hover:-translate-y-0.5">
+              <div class="relative h-44 bg-gradient-to-br from-muted to-muted/80 overflow-hidden">
+                <img src={center.image} alt={center.name} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+                <span class="absolute top-3 right-3 inline-flex items-center rounded-full bg-primary px-2.5 py-1 text-xs font-semibold text-primary-foreground">${minPrice}+</span>
+                <div class="absolute bottom-3 left-4 right-4">
+                  <h3 class="font-semibold text-white text-base leading-tight drop-shadow-sm">{center.name}</h3>
+                </div>
+              </div>
+              <div class="p-4">
+                <p class="text-sm text-muted-foreground mb-2 flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-primary/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /></svg>
+                  {center.address.city}, {center.address.county}
+                </p>
+                <p class="text-sm text-muted-foreground mb-4" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">{center.description}</p>
+                <div class="flex items-center justify-between pt-3 border-t border-border">
+                  <div class="flex flex-wrap gap-1">
+                    {splitCounties(center.address.county).map(county => (
+                      <span class="text-[10px] font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded-full border border-border">
+                        {county}
+                      </span>
+                    ))}
+                  </div>
+                  <a href={`/centers/${center.slug}`} class="text-sm font-medium text-primary hover:text-primary/80 transition-colors inline-flex items-center gap-0.5">
+                    Details
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section id="map-section" class="bg-card">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="text-center mb-8">
+        <span class="text-xs font-semibold text-primary uppercase tracking-widest mb-1 block">Interactive</span>
+        <h2 class="text-2xl font-bold text-foreground">Exploring CPL Training Centers Across Michigan</h2>
+        <p class="text-muted-foreground mt-1">Find and compare licensed CPL training facilities throughout the state</p>
+      </div>
+      <CenterMap client:load centers={centers} />
+    </div>
+  </section>
+
+  <section id="browse" class="bg-muted/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <span class="text-xs font-semibold text-primary uppercase tracking-widest mb-1 block">Directory</span>
+      <h2 class="text-2xl font-bold text-foreground">Browse All Centers</h2>
+      <p class="text-muted-foreground mb-8">Search and filter training centers by location, price, and more</p>
+      <DirectoryBrowser client:load centers={centers} />
+    </div>
+  </section>
+
+  <section id="counties" class="bg-card">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="text-center mb-8">
+        <span class="text-xs font-semibold text-primary uppercase tracking-widest mb-1 block">Locations</span>
+        <h2 class="text-2xl font-bold text-foreground">Browse by County</h2>
+        <p class="text-muted-foreground mt-1">Find CPL training centers in your area</p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+        {counties.map((county) => (
+          <a
+            href={`/counties/${slugifyCounty(county)}`}
+            class="flex items-center justify-between bg-card border border-border rounded-xl px-4 py-3 hover:border-primary/35 hover:shadow-sm transition-all group"
+          >
+            <span class="font-medium text-foreground text-sm group-hover:text-primary transition-colors">{county}</span>
+            <span class="text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded-full">{countyCounts[county] || 0}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+
+<style>
+  @keyframes pulse-subtle {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.6;
+      transform: scale(1.2);
+    }
+  }
+
+  .animate-pulse-subtle {
+    animation: pulse-subtle 2.5s ease-in-out infinite;
+  }
+</style>
+
+<script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script is:inline src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />

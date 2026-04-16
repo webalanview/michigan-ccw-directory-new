@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@import "tailwindcss";
+@config "../../tailwind.config.mjs";
+
+@layer base {
+  :root {
+    --background: oklch(0.9857 0.0015 84.5551);
+    --foreground: oklch(0.2649 0.0225 248.6877);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.2336 0.0186 248.63);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.2336 0.0186 248.63);
+    --primary: oklch(0.483 0.0795 53.4223);
+    --primary-foreground: oklch(0.9857 0.0015 84.5551);
+    --secondary: oklch(0.3657 0.0208 248.3964);
+    --secondary-foreground: oklch(0.9857 0.0015 84.5551);
+    --muted: oklch(0.9535 0.0026 247.85);
+    --muted-foreground: oklch(0.5491 0.0226 248.2392);
+    --accent: oklch(0.4727 0.0604 157.4957);
+    --accent-foreground: oklch(0.9857 0.0015 84.5551);
+    --destructive: oklch(0.5181 0.1747 25.761);
+    --destructive-foreground: oklch(1 0 0);
+    --border: oklch(0.8827 0.0067 247.901);
+    --input: oklch(0.9222 0.0044 247.8716);
+    --ring: oklch(0.483 0.0795 53.4223);
+    --chart-1: oklch(0.483 0.0795 53.4223);
+    --chart-2: oklch(0.4727 0.0604 157.4957);
+    --chart-3: oklch(0.3657 0.0208 248.3964);
+    --chart-4: oklch(0.6391 0.0722 75.2215);
+    --chart-5: oklch(0.678 0.0191 248.1098);
+    --sidebar: oklch(0.297 0.0158 248.3587);
+    --sidebar-foreground: oklch(0.9641 0.0037 84.5611);
+    --sidebar-primary: oklch(0.483 0.0795 53.4223);
+    --sidebar-primary-foreground: oklch(1 0 0);
+    --sidebar-accent: oklch(0.3657 0.0208 248.3964);
+    --sidebar-accent-foreground: oklch(0.9641 0.0037 84.5611);
+    --sidebar-border: oklch(0.3367 0.0187 248.3826);
+    --sidebar-ring: oklch(0.483 0.0795 53.4223);
+    --font-sans: Inter, -apple-system, sans-serif;
+    --font-serif: Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --radius: 0.125rem;
+    --radius-sm: max(0px, calc(var(--radius) - 4px));
+    --radius-md: max(0px, calc(var(--radius) - 2px));
+    --radius-lg: var(--radius);
+    --shadow-2xs: 0px 2px 4px 0px hsl(0 0% 0% / 0.05);
+    --shadow-xs: 0px 2px 4px 0px hsl(0 0% 0% / 0.05);
+    --shadow-sm: 0px 2px 4px 0px hsl(0 0% 0% / 0.1), 0px 1px 2px -1px hsl(0 0% 0% / 0.1);
+    --shadow-md: 0px 2px 4px 0px hsl(0 0% 0% / 0.1), 0px 2px 4px -1px hsl(0 0% 0% / 0.1);
+    --shadow-lg: 0px 2px 4px 0px hsl(0 0% 0% / 0.1), 0px 4px 6px -1px hsl(0 0% 0% / 0.1);
+    --shadow-xl: 0px 2px 4px 0px hsl(0 0% 0% / 0.1), 0px 8px 10px -1px hsl(0 0% 0% / 0.1);
+    --shadow-2xl: 0px 2px 4px 0px hsl(0 0% 0% / 0.25);
+    --shadow: var(--shadow-md);
+    --tracking-normal: -0.01em;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    letter-spacing: var(--tracking-normal);
+  }
+}
+
+@layer components {
+  .glass {
+    @apply rounded-xl border border-border bg-card text-card-foreground shadow-sm;
+  }
+
+  .glass-light {
+    @apply rounded-xl border border-border bg-muted text-foreground shadow-sm;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-semibold text-sm shadow-sm transition-colors;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .btn-primary:hover {
+    background-color: color-mix(in oklch, var(--primary) 88%, black);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg border border-border bg-card text-foreground font-medium text-sm shadow-sm hover:bg-muted transition-colors;
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors text-sm font-medium;
+  }
+
+  .glow-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    opacity: 0.4;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

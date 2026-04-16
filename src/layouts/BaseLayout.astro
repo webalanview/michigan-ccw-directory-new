@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Find certified Michigan CPL training centers near you. Expert CPL classes and concealed carry instruction across all Michigan counties.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen flex flex-col bg-background">
+    <header class="sticky top-0 z-40 bg-card/80 backdrop-blur-lg border-b border-border">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <a href="/" class="flex flex-col justify-center group">
+          <div class="font-bold text-foreground text-sm leading-tight group-hover:text-primary transition-colors">MI CPL Directory</div>
+          <div class="text-muted-foreground text-[11px]">Concealed Carry Training</div>
+        </a>
+        <div class="hidden md:flex items-center gap-1 text-sm">
+          <a href="/" class="px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">Home</a>
+          <a href="/#browse" class="px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">Browse</a>
+          <a href="/#counties" class="px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">Counties</a>
+          <a href="/admin" class="ml-2 px-4 py-2 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors shadow-sm">Manage</a>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </nav>
+      <div id="mobile-menu" class="hidden md:hidden border-t border-border px-4 pb-4 pt-2 bg-card">
+        <div class="flex flex-col gap-1 text-sm">
+          <a href="/" class="py-2.5 px-3 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">Home</a>
+          <a href="/#browse" class="py-2.5 px-3 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">Browse</a>
+          <a href="/#counties" class="py-2.5 px-3 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">Counties</a>
+          <a href="/admin" class="mt-1 py-2.5 px-3 rounded-lg bg-primary text-primary-foreground text-center font-medium">Manage</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-border bg-card mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div>
+            <div class="font-bold text-foreground text-sm mb-3">MI CPL Directory</div>
+            <p class="text-sm text-muted-foreground leading-relaxed">Your comprehensive resource for finding Michigan concealed carry weapon training centers and CPL classes across all counties.</p>
+          </div>
+          <div>
+            <h4 class="font-semibold text-foreground text-sm mb-3">Quick Links</h4>
+            <ul class="space-y-2 text-sm">
+              <li><a href="/" class="text-muted-foreground hover:text-foreground transition-colors">Home</a></li>
+              <li><a href="/#browse" class="text-muted-foreground hover:text-foreground transition-colors">Browse Centers</a></li>
+              <li><a href="/#counties" class="text-muted-foreground hover:text-foreground transition-colors">Counties</a></li>
+              <li><a href="/admin" class="text-muted-foreground hover:text-foreground transition-colors">Manage Data</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold text-foreground text-sm mb-3">Disclaimer</h4>
+            <p class="text-sm text-muted-foreground leading-relaxed">This directory is for informational purposes only. Verify all details directly with training centers before registering.</p>
+          </div>
+        </div>
+        <div class="border-t border-border mt-10 pt-6 text-center">
+          <p class="text-xs text-muted-foreground">&copy; {new Date().getFullYear()} Michigan CPL Directory. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+      });
+    </script>
+  </body>
+</html>
