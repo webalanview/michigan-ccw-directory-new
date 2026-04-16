@@ -3,28 +3,53 @@
     "id": "1",
     "slug": "hembock",
     "name": "Hembock",
-    "description": "Expert-led firearms training focusing on civilian defense and safety in Cass and Van Buren counties.",
+    "description": "Expert-led firearms training focusing on civilian defense and safety in Cass and Van Buren counties. Offering CPL certification and advanced defensive training.",
     "address": {
-      "street": "123 Training Way",
-      "city": "Cassopolis",
+      "street": "84056 M 40",
+      "city": "Lawton",
       "county": "Cass / Van Buren",
       "state": "MI",
-      "zip": "49031",
+      "zip": "49065",
+      "lat": 42.167,
+      "lng": -85.846
+    },
+    "secondaryAddress": {
+      "street": "54551 M 51 N",
+      "city": "Dowagiac",
+      "county": "Cass / Van Buren",
+      "state": "MI",
+      "zip": "49047",
       "lat": 42.0223,
       "lng": -86.0963
     },
-    "phone": "(269) 555-0101",
-    "email": "info@hembock.com",
+    "phone": "(269) 414-8799",
+    "email": "build@hembock.com",
     "website": "https://hembock.com",
     "image": "/images/centers/hembock.jpg",
     "classes": [
       {
-        "name": "Michigan CPL Course",
-        "description": "Comprehensive course covering safety, legal aspects, and marksmanship.",
-        "price": 95,
+        "name": "Certified (Get your CPL Certification)",
+        "description": "Comprehensive course covering safety, legal aspects, and marksmanship to earn your Michigan CPL.",
+        "price": 125,
         "duration": "8 hours",
-        "schedule": "Weekends",
+        "schedule": "Check website for dates",
         "type": "CPL"
+      },
+      {
+        "name": "Refresher (Renew your existing CPL)",
+        "description": "Required review for CPL holders looking to renew their license.",
+        "price": 60,
+        "duration": "3+ hours",
+        "schedule": "Flexible",
+        "type": "Renewal"
+      },
+      {
+        "name": "Sit-in (Audit the class and learn)",
+        "description": "Join the classroom session to learn the laws and fundamentals without the range portion.",
+        "price": 50,
+        "duration": "5 hours",
+        "schedule": "Concurrent with CPL classes",
+        "type": "Audit"
       }
     ],
     "featured": true

@@ -76,15 +76,32 @@ const { center } = Astro.props;
 
         <div>
           <span class="text-xs font-semibold text-primary uppercase tracking-widest mb-4 block">Location</span>
-          <div class="glass p-5 mb-4">
-            <p class="font-semibold text-foreground">{center.name}</p>
-            <p class="text-muted-foreground text-sm mt-1">{center.address.street}</p>
-            <p class="text-muted-foreground text-sm">{center.address.city}, {center.address.state} {center.address.zip}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <div class="glass p-5">
+              <div class="flex items-center gap-2 mb-2">
+                <div class="w-2 h-2 rounded-full bg-primary"></div>
+                <p class="font-bold text-foreground sm:text-base text-sm truncate">{center.secondaryAddress ? 'Primary (Lawton)' : center.name}</p>
+              </div>
+              <p class="text-muted-foreground text-sm leading-relaxed">{center.address.street}</p>
+              <p class="text-muted-foreground text-sm leading-relaxed">{center.address.city}, {center.address.state} {center.address.zip}</p>
+            </div>
+            
+            {center.secondaryAddress && (
+              <div class="glass p-5 border-primary/10">
+                <div class="flex items-center gap-2 mb-2">
+                  <div class="w-2 h-2 rounded-full bg-primary/40"></div>
+                  <p class="font-bold text-foreground sm:text-base text-sm truncate">Secondary (Dowagiac)</p>
+                </div>
+                <p class="text-muted-foreground text-sm leading-relaxed">{center.secondaryAddress.street}</p>
+                <p class="text-muted-foreground text-sm leading-relaxed">{center.secondaryAddress.city}, {center.secondaryAddress.state} {center.secondaryAddress.zip}</p>
+              </div>
+            )}
           </div>
-          <div class="glass overflow-hidden">
+          
+          <div class="glass overflow-hidden border-primary/5">
             <iframe
               src={`https://www.openstreetmap.org/export/embed.html?bbox=${center.address.lng - 0.02},${center.address.lat - 0.01},${center.address.lng + 0.02},${center.address.lat + 0.01}&layer=mapnik&marker=${center.address.lat},${center.address.lng}`}
-              style="width: 100%; height: 300px; border: 0;"
+              style="width: 100%; height: 350px; border: 0;"
               loading="lazy"
               title="Map location"
             ></iframe>
