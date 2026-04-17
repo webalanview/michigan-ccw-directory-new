@@ -6,7 +6,8 @@ import { Textarea } from "../ui/Textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/Card";
 
 export default function ListingRequestForm() {
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     businessName: "",
     websiteUrl: "",
@@ -16,11 +17,42 @@ export default function ListingRequestForm() {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real application, you would send this to an API
-    console.log("Listing Request Submitted:", formData);
-    setIsSubmitted(true);
+    setIsSending(true);
+    setError(null);
+
+    // Replace YOUR_WEB3FORMS_ACCESS_KEY with the key you get from web3forms.com
+    const accessKey = "YOUR_WEB3FORMS_ACCESS_KEY";
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `New CPL Listing Request: ${formData.businessName}`,
+          from_name: "MI CPL Directory",
+          ...formData,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setIsSubmitted(true);
+      } else {
+        throw new Error(result.message || "Something went wrong. Please try again later.");
+      }
+    } catch (err: any) {
+      console.error("Submission Error:", err);
+      setError(err.message || "Failed to send request. Please check your connection.");
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -161,8 +193,28 @@ export default function ListingRequestForm() {
               </div>
 
               <div className="md:col-span-2 pt-4">
-                <Button type="submit" size="lg" className="w-full sm:w-auto px-10 h-12 text-base font-bold shadow-lg shadow-primary/20 hover:shadow-primary/30 active:scale-[0.98] transition-all">
-                  Submit Listing Request
+                {error && (
+                  <div className="mb-4 p-3 rounded-lg bg-destructive/10 border border-destructive/20 text-destructive text-sm font-medium animate-in fade-in slide-in-from-top-1">
+                    {error}
+                  </div>
+                )}
+                <Button 
+                  type="submit" 
+                  size="lg" 
+                  disabled={isSending}
+                  className="w-full sm:w-auto px-10 h-12 text-base font-bold shadow-lg shadow-primary/20 hover:shadow-primary/30 active:scale-[0.98] transition-all disabled:opacity-70 disabled:cursor-not-allowed group"
+                >
+                  {isSending ? (
+                    <>
+                      <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                      </svg>
+                      Sending Request...
+                    </>
+                  ) : (
+                    "Submit Listing Request"
+                  )}
                 </Button>
                 <p className="mt-4 text-xs text-muted-foreground text-center sm:text-left">
                   <svg className="w-3 h-3 inline mr-1 mb-0.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
