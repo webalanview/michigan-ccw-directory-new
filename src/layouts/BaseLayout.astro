@@ -69,8 +69,26 @@ const { title, description = 'Find certified Michigan CPL training centers near 
             <p class="text-sm text-muted-foreground leading-relaxed">This directory is for informational purposes only. Verify all details directly with training centers before registering.</p>
           </div>
         </div>
-        <div class="border-t border-border mt-10 pt-6 text-center">
+        <div class="border-t border-border mt-10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p class="text-xs text-muted-foreground">&copy; {new Date().getFullYear()} Michigan CPL Directory. All rights reserved.</p>
+          
+          <a 
+            href="https://www.alanview.com" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="flex items-center gap-2 group transition-all opacity-80 hover:opacity-100"
+            aria-label="Created by Alanview"
+          >
+            <span class="text-[10px] uppercase tracking-widest text-muted-foreground font-semibold">Created by</span>
+            <div class="flex items-center gap-1.5 bg-muted/50 px-2.5 py-1 rounded-md border border-border/50 group-hover:border-primary/30 group-hover:bg-muted transition-all shadow-sm">
+              <img 
+                src="/images/alanview-logo.png" 
+                alt="Alanview Logo" 
+                class="w-4 h-4 object-contain brightness-0 invert opacity-70 group-hover:opacity-100 transition-opacity"
+              />
+              <span class="text-xs font-bold text-foreground tracking-tight">Alanview</span>
+            </div>
+          </a>
         </div>
       </div>
     </footer>
